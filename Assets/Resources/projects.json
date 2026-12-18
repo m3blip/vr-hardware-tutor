@@ -1,0 +1,1218 @@
+{
+ "projects": [
+  {
+   "ok": true,
+   "project": "Memory Box",
+   "summary": "Press to record a story. The LED glows while it records.",
+   "parts": [
+    {
+     "id": "pi",
+     "type": "raspberry_pi_4"
+    },
+    {
+     "id": "mic",
+     "type": "usb_mic"
+    },
+    {
+     "id": "spk",
+     "type": "speaker"
+    },
+    {
+     "id": "btn",
+     "type": "button"
+    },
+    {
+     "id": "res",
+     "type": "resistor_330"
+    },
+    {
+     "id": "led",
+     "type": "led"
+    }
+   ],
+   "defs": [
+    {
+     "type": "button",
+     "label": "Push button",
+     "kind": "button",
+     "color": "#2C2F34",
+     "size": [
+      14,
+      14
+     ],
+     "pins": [
+      {
+       "name": "a",
+       "role": "passive"
+      },
+      {
+       "name": "b",
+       "role": "passive"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    },
+    {
+     "type": "led",
+     "label": "LED",
+     "kind": "led",
+     "color": "#E0483E",
+     "size": [
+      10,
+      10
+     ],
+     "pins": [
+      {
+       "name": "anode",
+       "role": "passive"
+      },
+      {
+       "name": "cathode",
+       "role": "passive"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    },
+    {
+     "type": "raspberry_pi_4",
+     "label": "Raspberry Pi 4",
+     "kind": "board",
+     "color": "#1E6B3A",
+     "size": [
+      85,
+      56
+     ],
+     "gpio_volts": 3.3,
+     "pins": [
+      {
+       "name": "5V",
+       "role": "5v"
+      },
+      {
+       "name": "3V3",
+       "role": "3v3"
+      },
+      {
+       "name": "GND",
+       "role": "gnd"
+      },
+      {
+       "name": "GPIO17",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO18",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO27",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO2",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO3",
+       "role": "gpio"
+      },
+      {
+       "name": "DSI",
+       "role": "port_dsi"
+      },
+      {
+       "name": "USB",
+       "role": "port_usb"
+      },
+      {
+       "name": "AUDIO",
+       "role": "port_audio"
+      }
+     ],
+     "sensor": ""
+    },
+    {
+     "type": "resistor_330",
+     "label": "330 Ω resistor",
+     "kind": "resistor",
+     "color": "#D8C39A",
+     "size": [
+      20,
+      6
+     ],
+     "pins": [
+      {
+       "name": "a",
+       "role": "passive"
+      },
+      {
+       "name": "b",
+       "role": "passive"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    },
+    {
+     "type": "speaker",
+     "label": "Mini speaker",
+     "kind": "speaker",
+     "color": "#3A3D42",
+     "size": [
+      40,
+      40
+     ],
+     "pins": [
+      {
+       "name": "AUDIO",
+       "role": "port_audio"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    },
+    {
+     "type": "usb_mic",
+     "label": "USB microphone",
+     "kind": "mic",
+     "color": "#3A3D42",
+     "size": [
+      20,
+      12
+     ],
+     "pins": [
+      {
+       "name": "USB",
+       "role": "port_usb"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    }
+   ],
+   "steps": [
+    {
+     "kind": "place",
+     "part": "pi",
+     "from": "",
+     "to": "",
+     "text": "Put the Raspberry Pi on the bench.",
+     "why": "It's the brain: it records and plays audio."
+    },
+    {
+     "kind": "place",
+     "part": "mic",
+     "from": "",
+     "to": "",
+     "text": "Bring over the USB microphone.",
+     "why": "The Pi hears you through it."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "mic.USB",
+     "to": "pi.USB",
+     "text": "Plug the mic into a USB port.",
+     "why": "USB carries the sound into the Pi."
+    },
+    {
+     "kind": "place",
+     "part": "spk",
+     "from": "",
+     "to": "",
+     "text": "Bring over the speaker.",
+     "why": "This is how memories play back."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "spk.AUDIO",
+     "to": "pi.AUDIO",
+     "text": "Plug the speaker into the audio jack.",
+     "why": "The jack sends sound out."
+    },
+    {
+     "kind": "place",
+     "part": "btn",
+     "from": "",
+     "to": "",
+     "text": "Bring over the push button.",
+     "why": "One press starts a recording."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "btn.a",
+     "to": "pi.GPIO17",
+     "text": "Connect one button leg to GPIO17.",
+     "why": "GPIO17 is an input the Pi watches."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "btn.b",
+     "to": "pi.GND",
+     "text": "Connect the other leg to GND.",
+     "why": "Pressing joins GPIO17 to ground, which the Pi reads as a press."
+    },
+    {
+     "kind": "place",
+     "part": "res",
+     "from": "",
+     "to": "",
+     "text": "Bring over the 330 Ω resistor.",
+     "why": "It limits current so the LED doesn't burn out."
+    },
+    {
+     "kind": "place",
+     "part": "led",
+     "from": "",
+     "to": "",
+     "text": "Bring over the LED.",
+     "why": "It glows while recording."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "pi.GPIO27",
+     "to": "res.a",
+     "text": "Connect GPIO27 to the resistor.",
+     "why": "GPIO27 will switch the LED on and off."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "res.b",
+     "to": "led.anode",
+     "text": "Connect the resistor to the LED's long leg (anode).",
+     "why": "Current flows in through the anode."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "led.cathode",
+     "to": "pi.GND",
+     "text": "Connect the LED's short leg (cathode) to GND.",
+     "why": "That completes the circuit."
+    },
+    {
+     "kind": "action",
+     "part": "",
+     "from": "",
+     "to": "",
+     "text": "Run the recorder script.",
+     "why": "Code ties it together: button in, LED and audio out."
+    }
+   ],
+   "behavior": [
+    {
+     "when": "start",
+     "part": "",
+     "value": 0.0,
+     "then": [
+      {
+       "action": "say",
+       "part": "",
+       "text": "Ready. Press the button to record.",
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "when": "button_pressed",
+     "part": "btn",
+     "value": 0.0,
+     "then": [
+      {
+       "action": "led_on",
+       "part": "led",
+       "text": "",
+       "seconds": 0.0
+      },
+      {
+       "action": "say",
+       "part": "",
+       "text": "Recording… (5 s)",
+       "seconds": 0.0
+      },
+      {
+       "action": "start_timer",
+       "part": "",
+       "text": "",
+       "seconds": 5.0
+      }
+     ]
+    },
+    {
+     "when": "timer_done",
+     "part": "",
+     "value": 0.0,
+     "then": [
+      {
+       "action": "led_off",
+       "part": "led",
+       "text": "",
+       "seconds": 0.0
+      },
+      {
+       "action": "say",
+       "part": "",
+       "text": "Saved! Playing it back.",
+       "seconds": 0.0
+      }
+     ]
+    }
+   ],
+   "id": "memory_box"
+  },
+  {
+   "ok": true,
+   "project": "Plant Pal",
+   "summary": "Shows “Water me” when the soil is dry.",
+   "parts": [
+    {
+     "id": "esp",
+     "type": "esp32"
+    },
+    {
+     "id": "soil",
+     "type": "soil_sensor"
+    },
+    {
+     "id": "oled",
+     "type": "oled_i2c"
+    }
+   ],
+   "defs": [
+    {
+     "type": "esp32",
+     "label": "ESP32 DevKit",
+     "kind": "board",
+     "color": "#1F2A44",
+     "size": [
+      52,
+      28
+     ],
+     "gpio_volts": 3.3,
+     "pins": [
+      {
+       "name": "3V3",
+       "role": "3v3"
+      },
+      {
+       "name": "GND",
+       "role": "gnd"
+      },
+      {
+       "name": "5V",
+       "role": "5v"
+      },
+      {
+       "name": "GPIO2",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO4",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO21",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO22",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO34",
+       "role": "gpio"
+      }
+     ],
+     "sensor": ""
+    },
+    {
+     "type": "oled_i2c",
+     "label": "0.96\" OLED",
+     "kind": "display",
+     "color": "#14233A",
+     "size": [
+      27,
+      27
+     ],
+     "pins": [
+      {
+       "name": "VCC",
+       "role": "power_in"
+      },
+      {
+       "name": "GND",
+       "role": "gnd_in"
+      },
+      {
+       "name": "SDA",
+       "role": "signal"
+      },
+      {
+       "name": "SCL",
+       "role": "signal"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    },
+    {
+     "type": "soil_sensor",
+     "label": "Soil moisture sensor",
+     "kind": "sensor",
+     "color": "#1A1A1A",
+     "size": [
+      22,
+      98
+     ],
+     "sensor": "soil moisture %",
+     "pins": [
+      {
+       "name": "VCC",
+       "role": "power_in"
+      },
+      {
+       "name": "GND",
+       "role": "gnd_in"
+      },
+      {
+       "name": "AOUT",
+       "role": "signal"
+      }
+     ],
+     "gpio_volts": 0.0
+    }
+   ],
+   "steps": [
+    {
+     "kind": "place",
+     "part": "esp",
+     "from": "",
+     "to": "",
+     "text": "Put the ESP32 on the bench.",
+     "why": "It reads the sensor and drives the screen."
+    },
+    {
+     "kind": "place",
+     "part": "soil",
+     "from": "",
+     "to": "",
+     "text": "Bring over the soil sensor.",
+     "why": "It measures how wet the soil is."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "soil.VCC",
+     "to": "esp.3V3",
+     "text": "Power the sensor from 3V3.",
+     "why": "The ESP32 runs on 3.3 V; 5 V signals can damage its pins."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "soil.GND",
+     "to": "esp.GND",
+     "text": "Connect sensor GND to GND.",
+     "why": "Every circuit needs a shared ground."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "soil.AOUT",
+     "to": "esp.GPIO34",
+     "text": "Connect AOUT to GPIO34.",
+     "why": "GPIO34 is an analog input that still works with Wi-Fi on."
+    },
+    {
+     "kind": "place",
+     "part": "oled",
+     "from": "",
+     "to": "",
+     "text": "Bring over the OLED screen.",
+     "why": "It shows the plant's status."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "oled.SDA",
+     "to": "esp.GPIO21",
+     "text": "Connect SDA to GPIO21.",
+     "why": "GPIO21 is the ESP32's default I2C data pin."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "oled.SCL",
+     "to": "esp.GPIO22",
+     "text": "Connect SCL to GPIO22.",
+     "why": "GPIO22 is the default I2C clock pin."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "oled.VCC",
+     "to": "esp.3V3",
+     "text": "Power the screen from 3V3.",
+     "why": "The OLED is happy on 3.3 V."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "oled.GND",
+     "to": "esp.GND",
+     "text": "Connect screen GND to GND.",
+     "why": "Shared ground again."
+    },
+    {
+     "kind": "action",
+     "part": "",
+     "from": "",
+     "to": "",
+     "text": "Calibrate in dry soil, then wet soil.",
+     "why": "Every sensor reads a little differently."
+    }
+   ],
+   "behavior": [
+    {
+     "when": "start",
+     "part": "",
+     "value": 0.0,
+     "then": [
+      {
+       "action": "display",
+       "part": "oled",
+       "text": "Plant Pal",
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "when": "sensor_below",
+     "part": "soil",
+     "value": 35.0,
+     "then": [
+      {
+       "action": "display",
+       "part": "oled",
+       "text": "Water me!",
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "when": "sensor_above",
+     "part": "soil",
+     "value": 35.0,
+     "then": [
+      {
+       "action": "display",
+       "part": "oled",
+       "text": "Happy plant",
+       "seconds": 0.0
+      }
+     ]
+    }
+   ],
+   "id": "plant_pal"
+  },
+  {
+   "ok": true,
+   "project": "Mealie",
+   "summary": "Recipe steps on a touchscreen; finish a step and its timer starts.",
+   "parts": [
+    {
+     "id": "pi",
+     "type": "raspberry_pi_4"
+    },
+    {
+     "id": "scr",
+     "type": "touchscreen_7in"
+    },
+    {
+     "id": "btn",
+     "type": "button"
+    },
+    {
+     "id": "bz",
+     "type": "buzzer"
+    }
+   ],
+   "defs": [
+    {
+     "type": "button",
+     "label": "Push button",
+     "kind": "button",
+     "color": "#2C2F34",
+     "size": [
+      14,
+      14
+     ],
+     "pins": [
+      {
+       "name": "a",
+       "role": "passive"
+      },
+      {
+       "name": "b",
+       "role": "passive"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    },
+    {
+     "type": "buzzer",
+     "label": "Active buzzer",
+     "kind": "buzzer",
+     "color": "#202226",
+     "size": [
+      14,
+      14
+     ],
+     "pins": [
+      {
+       "name": "+",
+       "role": "passive"
+      },
+      {
+       "name": "-",
+       "role": "passive"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    },
+    {
+     "type": "raspberry_pi_4",
+     "label": "Raspberry Pi 4",
+     "kind": "board",
+     "color": "#1E6B3A",
+     "size": [
+      85,
+      56
+     ],
+     "gpio_volts": 3.3,
+     "pins": [
+      {
+       "name": "5V",
+       "role": "5v"
+      },
+      {
+       "name": "3V3",
+       "role": "3v3"
+      },
+      {
+       "name": "GND",
+       "role": "gnd"
+      },
+      {
+       "name": "GPIO17",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO18",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO27",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO2",
+       "role": "gpio"
+      },
+      {
+       "name": "GPIO3",
+       "role": "gpio"
+      },
+      {
+       "name": "DSI",
+       "role": "port_dsi"
+      },
+      {
+       "name": "USB",
+       "role": "port_usb"
+      },
+      {
+       "name": "AUDIO",
+       "role": "port_audio"
+      }
+     ],
+     "sensor": ""
+    },
+    {
+     "type": "touchscreen_7in",
+     "label": "7\" touchscreen",
+     "kind": "display",
+     "color": "#111111",
+     "size": [
+      194,
+      110
+     ],
+     "pins": [
+      {
+       "name": "DSI",
+       "role": "port_dsi"
+      },
+      {
+       "name": "5V",
+       "role": "power_in"
+      },
+      {
+       "name": "GND",
+       "role": "gnd_in"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    }
+   ],
+   "steps": [
+    {
+     "kind": "place",
+     "part": "pi",
+     "from": "",
+     "to": "",
+     "text": "Put the Raspberry Pi on the bench.",
+     "why": "It runs the recipe app."
+    },
+    {
+     "kind": "place",
+     "part": "scr",
+     "from": "",
+     "to": "",
+     "text": "Bring over the 7\" touchscreen.",
+     "why": "It shows each recipe step."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "scr.DSI",
+     "to": "pi.DSI",
+     "text": "Connect the ribbon to the DSI port.",
+     "why": "DSI sends video straight to the screen."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "scr.5V",
+     "to": "pi.5V",
+     "text": "Power the screen from 5V.",
+     "why": "The display needs 5 V; the Pi shares its supply."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "scr.GND",
+     "to": "pi.GND",
+     "text": "Connect screen GND to GND.",
+     "why": "Shared ground."
+    },
+    {
+     "kind": "place",
+     "part": "btn",
+     "from": "",
+     "to": "",
+     "text": "Bring over the button.",
+     "why": "One press finishes a step."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "btn.a",
+     "to": "pi.GPIO17",
+     "text": "Connect one leg to GPIO17.",
+     "why": "The Pi watches GPIO17 for presses."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "btn.b",
+     "to": "pi.GND",
+     "text": "Connect the other leg to GND.",
+     "why": "A press joins GPIO17 to ground."
+    },
+    {
+     "kind": "place",
+     "part": "bz",
+     "from": "",
+     "to": "",
+     "text": "Bring over the buzzer.",
+     "why": "It rings when a timer ends."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "bz.+",
+     "to": "pi.GPIO18",
+     "text": "Connect buzzer + to GPIO18.",
+     "why": "GPIO18 switches the buzzer on."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "bz.-",
+     "to": "pi.GND",
+     "text": "Connect buzzer − to GND.",
+     "why": "Completes the buzzer's circuit."
+    },
+    {
+     "kind": "action",
+     "part": "",
+     "from": "",
+     "to": "",
+     "text": "Install the recipe app and import a recipe.",
+     "why": "Software turns the hardware into Mealie."
+    }
+   ],
+   "behavior": [
+    {
+     "when": "start",
+     "part": "",
+     "value": 0.0,
+     "then": [
+      {
+       "action": "display",
+       "part": "scr",
+       "text": "Step 1: Boil the pasta\nPress the button to start",
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "when": "button_pressed",
+     "part": "btn",
+     "value": 0.0,
+     "then": [
+      {
+       "action": "display",
+       "part": "scr",
+       "text": "Timer running… 10 s",
+       "seconds": 0.0
+      },
+      {
+       "action": "start_timer",
+       "part": "",
+       "text": "",
+       "seconds": 10.0
+      }
+     ]
+    },
+    {
+     "when": "timer_done",
+     "part": "",
+     "value": 0.0,
+     "then": [
+      {
+       "action": "buzz",
+       "part": "bz",
+       "text": "",
+       "seconds": 1.0
+      },
+      {
+       "action": "display",
+       "part": "scr",
+       "text": "Done! Step 2: Drain and serve",
+       "seconds": 0.0
+      }
+     ]
+    }
+   ],
+   "id": "mealie"
+  },
+  {
+   "ok": true,
+   "project": "Stuffy Room Alarm",
+   "summary": "Beeps when humidity goes above 65%.",
+   "parts": [
+    {
+     "id": "uno",
+     "type": "arduino_uno"
+    },
+    {
+     "id": "dht",
+     "type": "dht22"
+    },
+    {
+     "id": "res",
+     "type": "resistor_10k"
+    },
+    {
+     "id": "bz",
+     "type": "buzzer"
+    }
+   ],
+   "defs": [
+    {
+     "type": "arduino_uno",
+     "label": "Arduino Uno",
+     "kind": "board",
+     "color": "#00818A",
+     "size": [
+      69,
+      53
+     ],
+     "gpio_volts": 5.0,
+     "pins": [
+      {
+       "name": "5V",
+       "role": "5v"
+      },
+      {
+       "name": "3V3",
+       "role": "3v3"
+      },
+      {
+       "name": "GND",
+       "role": "gnd"
+      },
+      {
+       "name": "D2",
+       "role": "gpio"
+      },
+      {
+       "name": "D8",
+       "role": "gpio"
+      },
+      {
+       "name": "D9",
+       "role": "gpio"
+      },
+      {
+       "name": "D13",
+       "role": "gpio"
+      },
+      {
+       "name": "A0",
+       "role": "gpio"
+      }
+     ],
+     "sensor": ""
+    },
+    {
+     "type": "buzzer",
+     "label": "Active buzzer",
+     "kind": "buzzer",
+     "color": "#202226",
+     "size": [
+      14,
+      14
+     ],
+     "pins": [
+      {
+       "name": "+",
+       "role": "passive"
+      },
+      {
+       "name": "-",
+       "role": "passive"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    },
+    {
+     "type": "dht22",
+     "label": "DHT22 temp/humidity",
+     "kind": "sensor",
+     "color": "#F2F2F2",
+     "size": [
+      15,
+      25
+     ],
+     "sensor": "humidity %",
+     "pins": [
+      {
+       "name": "VCC",
+       "role": "power_in"
+      },
+      {
+       "name": "DATA",
+       "role": "signal"
+      },
+      {
+       "name": "GND",
+       "role": "gnd_in"
+      }
+     ],
+     "gpio_volts": 0.0
+    },
+    {
+     "type": "resistor_10k",
+     "label": "10 kΩ resistor",
+     "kind": "resistor",
+     "color": "#D8C39A",
+     "size": [
+      20,
+      6
+     ],
+     "pins": [
+      {
+       "name": "a",
+       "role": "passive"
+      },
+      {
+       "name": "b",
+       "role": "passive"
+      }
+     ],
+     "gpio_volts": 0.0,
+     "sensor": ""
+    }
+   ],
+   "steps": [
+    {
+     "kind": "place",
+     "part": "uno",
+     "from": "",
+     "to": "",
+     "text": "Put the Arduino Uno on the bench.",
+     "why": "It reads the sensor and controls the buzzer."
+    },
+    {
+     "kind": "place",
+     "part": "dht",
+     "from": "",
+     "to": "",
+     "text": "Bring over the DHT22 sensor.",
+     "why": "It measures temperature and humidity."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "dht.VCC",
+     "to": "uno.5V",
+     "text": "Power the DHT22 from 5V.",
+     "why": "The sensor needs power to measure anything."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "dht.GND",
+     "to": "uno.GND",
+     "text": "Connect DHT22 GND to GND.",
+     "why": "Shared ground."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "dht.DATA",
+     "to": "uno.D2",
+     "text": "Connect DATA to D2.",
+     "why": "D2 receives the readings."
+    },
+    {
+     "kind": "place",
+     "part": "res",
+     "from": "",
+     "to": "",
+     "text": "Bring over the 10 kΩ resistor.",
+     "why": "It's a pull-up for the data line."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "res.a",
+     "to": "dht.DATA",
+     "text": "Connect the resistor to DATA.",
+     "why": "A pull-up keeps the data line steady."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "res.b",
+     "to": "uno.5V",
+     "text": "Connect its other end to 5V.",
+     "why": "It gently pulls DATA up to 5 V when idle."
+    },
+    {
+     "kind": "place",
+     "part": "bz",
+     "from": "",
+     "to": "",
+     "text": "Bring over the buzzer.",
+     "why": "It sounds the alarm."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "bz.+",
+     "to": "uno.D8",
+     "text": "Connect buzzer + to D8.",
+     "why": "D8 switches the buzzer."
+    },
+    {
+     "kind": "wire",
+     "part": "",
+     "from": "bz.-",
+     "to": "uno.GND",
+     "text": "Connect buzzer − to GND.",
+     "why": "Completes the buzzer's circuit."
+    },
+    {
+     "kind": "action",
+     "part": "",
+     "from": "",
+     "to": "",
+     "text": "Upload the sketch with the DHT library.",
+     "why": "The library turns the sensor's signal into numbers."
+    }
+   ],
+   "behavior": [
+    {
+     "when": "start",
+     "part": "",
+     "value": 0.0,
+     "then": [
+      {
+       "action": "say",
+       "part": "",
+       "text": "Watching the air. Raise the humidity to test.",
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "when": "sensor_above",
+     "part": "dht",
+     "value": 65.0,
+     "then": [
+      {
+       "action": "buzz",
+       "part": "bz",
+       "text": "",
+       "seconds": 1.0
+      },
+      {
+       "action": "say",
+       "part": "",
+       "text": "Stuffy! Open a window.",
+       "seconds": 0.0
+      }
+     ]
+    },
+    {
+     "when": "sensor_below",
+     "part": "dht",
+     "value": 65.0,
+     "then": [
+      {
+       "action": "say",
+       "part": "",
+       "text": "Air OK.",
+       "seconds": 0.0
+      }
+     ]
+    }
+   ],
+   "id": "stuffy_alarm"
+  }
+ ]
+}
